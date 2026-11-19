@@ -13,8 +13,8 @@
 
         <!-- Search -->
         <div class="search-bar">
-            <input type="search" name="q" placeholder="Search...">
-            <button type="submit" class="search-btn">
+            <input type="search" name="q" placeholder="Search..." aria-label="Search pages">
+            <button type="button" class="search-btn" aria-label="Show search results">
                 <svg viewBox="0 0 24 24" class="search-icon">
                     <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
                     <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2"
@@ -27,6 +27,7 @@
         <nav class="nav desktop-nav">
             <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">HOME</a>
             <a href="/portfolio" class="nav-item {% if request.path.startswith('/portfolio') %}active{% endif %}">PORTFOLIO</a>
+            <a href="{{ url_for('games') }}" class="nav-item {% if request.path.startswith('/games') %}active{% endif %}">GAMES</a>
             <a href="/shop" class="nav-item {% if request.path.startswith('/shop') %}active{% endif %}">SHOP</a>
             <a href="/about" class="nav-item {% if request.path == '/about' %}active{% endif %}">ABOUT</a>
             <a href="/contact" class="nav-item {% if request.path == '/contact' %}active{% endif %}">CONTACT</a>

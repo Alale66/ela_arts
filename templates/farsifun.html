@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}FarsiFun - Persian Learning Adventures - Ela Arts{% endblock %}
+{% block content %}
+<section class="portfolio-section ea-games-page">
+  <div class="portfolio-container">
+    <header class="portfolio-hero">
+      <h1 class="art-title">FarsiFun</h1>
+      <p class="art-subtitle">Eight islands. A friendly pirate. A playful way to explore Persian letters and words.</p>
+      <hr class="art-line">
+    </header>
+    <div class="ea-game-detail">
+      <img class="ea-game-cover" src="{{ url_for('static', filename='games/farsifun-icon.png') }}" alt="FarsiFun paper-art logo" width="1254" height="1254">
+      <div class="ea-game-overview">
+        <h2>A little adventure in learning</h2>
+        <p>FarsiFun brings Persian letters to life through pictures, spoken examples, and playful activities. Children can listen, explore, and practice at their own pace.</p>
+        <dl class="ea-game-facts">
+          <div><dt>Platform</dt><dd>Android</dd></div>
+          <div><dt>For</dt><dd>Young Persian learners</dd></div>
+        </dl>
+        <a class="link" href="{{ url_for('farsifun_privacy') }}">Privacy Policy</a>
+      </div>
+    </div>
+    <section class="ea-game-learning" aria-labelledby="learning-title">
+      <h2 class="section-title" id="learning-title">Discover, practice, and play</h2>
+      <div class="ea-game-features">
+        <article class="skill-card"><h3>Listen &amp; discover</h3><p>Explore letter names, sounds, and forms with pictures and spoken examples.</p></article>
+        <article class="skill-card"><h3>Learn through play</h3><p>Practice with letter hunts, picture activities, matching games, and bonus mini-games.</p></article>
+        <article class="skill-card"><h3>Your own adventure</h3><p>Create up to four local player profiles, earn in-game coins, and continue across the islands.</p></article>
+      </div>
+    </section>
+    <section class="ea-game-family" aria-labelledby="family-title">
+      <h2 class="section-title" id="family-title">For families</h2>
+      <p>Designed for children beginning to learn Persian. No online account is required. FarsiFun has no advertising or real-money in-app purchases.</p>
+    </section>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Games - Ela Arts{% endblock %}
+{% block content %}
+<section class="portfolio-section ea-games-page">
+  <div class="portfolio-container">
+    <header class="portfolio-hero">
+      <h1 class="art-title">Games</h1>
+      <p class="art-subtitle">Explore fun and engaging games that make learning an adventure.</p>
+      <hr class="art-line">
+    </header>
+    <div class="art-list ea-games-list">
+      <a class="art-card ea-game-card" href="{{ url_for('farsifun') }}">
+        <div class="ea-game-image"><img src="{{ url_for('static', filename='games/farsifun-icon.png') }}" alt="FarsiFun paper-art logo" width="1254" height="1254"></div>
+        <div class="art-card-content">
+          <p class="ea-game-category">PERSIAN LEARNING</p>
+          <h2>FarsiFun</h2>
+          <p class="ea-game-description">Set sail with a friendly pirate and discover Persian letters, sounds, and words across eight colorful islands.</p>
+          <span class="link ea-game-explore">Explore FarsiFun</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

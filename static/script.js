@@ -1,116 +1,135 @@
-console.log("Website loaded successfully.");
+// Page search stays in the browser; queries are not sent to a server.
+const siteSearchPages = [
+    { name: 'Home', url: '/', keywords: ['home', 'main'] },
+    { name: 'Portfolio', url: '/portfolio', keywords: ['portfolio', 'art', 'work'] },
+    { name: 'Games', url: '/games', keywords: ['games', 'game', '\u06af\u06cc\u0645', '\u0628\u0627\u0632\u06cc', '\u0628\u0627\u0632\u06cc\u200c\u0647\u0627'] },
+    { name: 'FarsiFun', url: '/games/farsifun', keywords: ['farsifun', 'farsi fun', 'persian', 'learning', 'game', 'games', '\u0641\u0627\u0631\u0633\u06cc \u0641\u0627\u0646', '\u0641\u0627\u0631\u0633\u06cc\u0641\u0627\u0646', '\u0641\u0627\u0631\u0633\u06cc \u0628\u0627\u0646', '\u0641\u0627\u0631\u0633\u06cc\u0628\u0627\u0646', '\u0641\u0627\u0631\u0633\u06cc', '\u0628\u0627\u0632\u06cc', '\u06af\u06cc\u0645', '\u0622\u0645\u0648\u0632\u0634'] },
+    { name: 'FarsiFun Privacy Policy', url: '/games/farsifun/privacy', keywords: ['privacy', 'policy', 'data', 'farsifun privacy', 'farsi fun privacy', '\u062d\u0631\u06cc\u0645 \u062e\u0635\u0648\u0635\u06cc'] },
+    { name: 'Shop', url: '/shop', keywords: ['shop', 'store', 'buy', 'purchase', 'products'] },
+    { name: 'About', url: '/about', keywords: ['about', 'artist', 'ela', 'bio', 'biography'] },
+    { name: 'Contact', url: '/contact', keywords: ['contact', 'email', 'message', 'reach'] },
+    { name: 'Blog', url: '/blog-list', keywords: ['blog', 'posts', 'news', 'articles'] },
+    { name: 'Log In', url: '/log-in', keywords: ['log', 'login', 'sign', 'account', 'user'] },
+    { name: 'Cart', url: '/cart', keywords: ['cart', 'basket', 'shopping', 'checkout'] },
+    { name: 'FAQ', url: '/faq', keywords: ['faq', 'questions', 'help'] },
+    { name: 'Shipping & Returns', url: '/shipping-and-return', keywords: ['shipping', 'returns', 'delivery'] },
+    { name: 'Store Policy', url: '/policy', keywords: ['store policy', 'terms'] }
+];
 
-// Instant search functionality
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM loaded, looking for search elements...');
+function normalizeSiteQuery(value) {
+    return value.normalize('NFKC').toLowerCase()
+        .replace(/[\u064a\u0649]/g, '\u06cc')
+        .replace(/\u0643/g, '\u06a9')
+        .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
+        .replace(/[\u200c\u200d\u200e\u200f]/g, '')
+        .replace(/\s+/g, ' ').trim();
+}
 
-    const searchInput = document.querySelector('.search-bar input');
-    const searchContainer = document.querySelector('.search-bar');
+function findSitePages(query) {
+    const normalized = normalizeSiteQuery(query);
+    if (!normalized) return [];
+    const compact = normalized.replace(/\s/g, '');
+    const tokens = normalized.split(' ');
+    return siteSearchPages.filter(page => {
+        const terms = [page.name, ...page.keywords].map(normalizeSiteQuery);
+        return terms.some(term => term.replace(/\s/g, '').includes(compact)) ||
+            tokens.every(token => terms.some(term => term.includes(token)));
+    }).map(page => ({
+        page,
+        exact: [page.name, ...page.keywords].some(term =>
+            normalizeSiteQuery(term).replace(/\s/g, '') === compact)
+    })).sort((a, b) => Number(b.exact) - Number(a.exact)).map(result => result.page);
+}
 
-    console.log('Search input found:', searchInput);
-    console.log('Search container found:', searchContainer);
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.querySelector('.search-bar');
+    const input = container && container.querySelector('input');
+    if (!container || !input) return;
+    const button = container.querySelector('.search-btn');
+    const dropdown = document.createElement('div');
+    dropdown.className = 'search-results';
+    dropdown.id = 'site-search-results';
+    dropdown.hidden = true;
+    dropdown.setAttribute('role', 'region');
+    dropdown.setAttribute('aria-label', 'Search results');
+    container.appendChild(dropdown);
+    input.setAttribute('aria-controls', dropdown.id);
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('autocomplete', 'off');
+    let resultLinks = [];
 
-    if (searchInput && searchContainer) {
-        console.log('Search elements found, setting up instant search...');
-
-        // Available pages for search
-        const pages = [
-            { name: 'Portfolio', url: '/', keywords: ['portfolio', 'home', 'main', 'art', 'work'] },
-            { name: 'Shop', url: '/shop', keywords: ['shop', 'store', 'buy', 'purchase', 'products'] },
-            { name: 'About', url: '/about', keywords: ['about', 'artist', 'ela', 'bio', 'biography'] },
-            { name: 'Contact', url: '/contact', keywords: ['contact', 'email', 'message', 'reach'] },
-            { name: 'Blog', url: '/blog-list', keywords: ['blog', 'posts', 'news', 'articles'] },
-            { name: 'Log In', url: '/log-in', keywords: ['log', 'login', 'sign', 'account', 'user'] },
-            { name: 'Cart', url: '/cart', keywords: ['cart', 'basket', 'shopping', 'checkout'] }
-        ];
-
-        // Create results dropdown
-        const resultsDropdown = document.createElement('div');
-        resultsDropdown.className = 'search-results';
-        resultsDropdown.style.cssText = `
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            max-height: 300px;
-            overflow-y: auto;
-            z-index: 1000;
-            display: none;
-        `;
-        searchContainer.style.position = 'relative';
-        searchContainer.appendChild(resultsDropdown);
-
-        // Search function
-        function performSearch(query) {
-            console.log('Performing search for:', query);
-            if (query.length < 1) {
-                resultsDropdown.style.display = 'none';
-                return;
-            }
-
-            const results = pages.filter(page => {
-                const searchText = (page.name + ' ' + page.keywords.join(' ')).toLowerCase();
-                return searchText.includes(query.toLowerCase());
-            });
-
-            console.log('Found results:', results.length);
-
-            if (results.length > 0) {
-                resultsDropdown.innerHTML = results.map(page => `
-                    <a href="${page.url}" class="search-result-item" style="
-                        display: block;
-                        padding: 12px 16px;
-                        text-decoration: none;
-                        color: #333;
-                        border-bottom: 1px solid #eee;
-                        transition: background 0.2s;
-                    " onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='white'">
-                        <strong>${page.name}</strong>
-                    </a>
-                `).join('');
-                resultsDropdown.style.display = 'block';
-            } else {
-                resultsDropdown.innerHTML = `
-                    <div style="padding: 12px 16px; color: #666; font-style: italic;">
-                        No results found for "${query}"
-                    </div>
-                `;
-                resultsDropdown.style.display = 'block';
-            }
-        }
-
-        // Input event listener
-        let searchTimeout;
-        searchInput.addEventListener('input', function() {
-            clearTimeout(searchTimeout);
-            const query = this.value.trim();
-            console.log('Input event, query:', query);
-            searchTimeout = setTimeout(() => performSearch(query), 200); // Debounce
-        });
-
-        // Hide results when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!searchContainer.contains(e.target)) {
-                resultsDropdown.style.display = 'none';
-            }
-        });
-
-        // Hide results on escape
-        searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                resultsDropdown.style.display = 'none';
-                searchInput.blur();
-            }
-        });
-
-        console.log('Instant search setup complete');
-    } else {
-        console.error('Search elements not found!');
-        console.log('Available elements with search-bar class:', document.querySelectorAll('.search-bar'));
-        console.log('Available input elements:', document.querySelectorAll('input'));
+    function closeResults() {
+        dropdown.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
     }
+
+    function showResults() {
+        const query = input.value.trim();
+        dropdown.replaceChildren();
+        resultLinks = [];
+        if (!normalizeSiteQuery(query)) {
+            closeResults();
+            return;
+        }
+        const results = findSitePages(query);
+        if (results.length) {
+            results.forEach(page => {
+                const link = document.createElement('a');
+                link.className = 'search-result-item';
+                link.href = page.url;
+                link.textContent = page.name;
+                dropdown.appendChild(link);
+                resultLinks.push(link);
+            });
+        } else {
+            const message = document.createElement('p');
+            message.className = 'search-empty';
+            message.setAttribute('role', 'status');
+            message.textContent = 'No results found for "' + query + '"';
+            dropdown.appendChild(message);
+        }
+        dropdown.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+    }
+
+    input.addEventListener('input', showResults);
+    input.addEventListener('focus', showResults);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            closeResults();
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            showResults();
+            if (resultLinks.length) resultLinks[0].click();
+        } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            showResults();
+            if (resultLinks.length) resultLinks[0].focus();
+        }
+    });
+    if (button) button.addEventListener('click', event => {
+        event.preventDefault();
+        input.focus();
+        showResults();
+    });
+    dropdown.addEventListener('keydown', event => {
+        const index = resultLinks.indexOf(document.activeElement);
+        if (event.key === 'Escape') {
+            input.focus();
+            closeResults();
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+            if (next < 0) input.focus();
+            else if (resultLinks.length) resultLinks[Math.min(next, resultLinks.length - 1)].focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!container.contains(event.target)) closeResults();
+    });
+    container.addEventListener('focusout', () => {
+        setTimeout(() => {
+            if (!container.contains(document.activeElement)) closeResults();
+        }, 0);
+    });
 });

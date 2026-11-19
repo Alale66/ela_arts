@@ -232,5 +232,21 @@ def policy():
     return render_template("store-policy.html")
 
 
+
+@app.route("/games")
+def games():
+    return render_template("games.html")
+
+
+@app.route("/games/farsifun")
+def farsifun():
+    return render_template("farsifun.html")
+
+
+@app.route("/games/farsifun/privacy")
+def farsifun_privacy():
+    return render_template("farsifun-privacy.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)

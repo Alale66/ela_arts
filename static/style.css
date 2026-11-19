@@ -35,15 +35,28 @@ a, button {
 }
 
 
-.link {
+/* Shared text links throughout page content. */
+.link,
+.link:visited {
     color: #8a56ff;
-    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
     font-weight: 500;
+    line-height: 1.6;
+    text-decoration: none;
+    text-underline-offset: 3px;
 }
 
-.link:hover {
+.link:hover,
+.link:focus-visible {
     text-decoration: underline;
 }
+
+a.link:focus-visible {
+    outline: 2px solid #8a56ff;
+    outline-offset: 3px;
+}
+
 
 /* region HOME */
 .home-section {
@@ -1722,6 +1735,104 @@ a, button {
 
 /* endregion */
 
+/* region GAMES AND FARSI FUN */
+/* Games reuse the site's portfolio cards, type, links, and policy blocks. */
+.ea-games-page { color: #333; }
+.ea-games-page .portfolio-hero { padding-top: 40px; }
+.ea-games-page .art-title { color: #000; }
+.ea-games-page .art-subtitle { line-height: 1.7; }
+.ea-games-list { max-width: 940px; }
+.ea-game-card { align-items: stretch; }
+.ea-game-image { flex: 0 0 45%; min-width: 0; }
+.ea-game-image img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.ea-game-card .art-card-content { flex: 1; min-width: 0; }
+.ea-game-card h2 { margin: 0 0 14px; color: #000; }
+.ea-game-category { font-size: 12px; letter-spacing: 1px; font-weight: 600; color: #777; margin: 0 0 16px; }
+.ea-game-description { color: #555; font-size: 17px; line-height: 1.7; margin: 0 0 18px; }
+.ea-game-status { color: #777; font-size: 14px; line-height: 1.6; margin: 0 0 24px; }
+.ea-game-explore { display: inline-flex; align-items: center; gap: 12px; }
+.ea-game-card:hover .ea-game-explore { text-decoration: underline; }
+.ea-game-card:focus-visible { outline: 3px solid #8a56ff; outline-offset: 5px; }
+.ea-game-breadcrumb { max-width: 940px; margin: 0 auto; font-size: 15px; }
+.ea-game-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 940px; margin: 40px auto 64px; }
+.ea-game-cover { display: block; width: 100%; height: auto; }
+.ea-game-overview h2 { font-size: 28px; line-height: 1.3; margin: 0 0 20px; color: #333; }
+.ea-game-overview p, .ea-game-family p { color: #555; font-size: 18px; line-height: 1.7; }
+.ea-game-facts { margin: 24px 0; border-top: 1px solid #e5e5e5; }
+.ea-game-facts > div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e5e5e5; font-size: 15px; }
+.ea-game-facts dt { font-weight: 600; color: #333; }
+.ea-game-facts dd { margin: 0; color: #555; }
+.ea-game-learning, .ea-game-family { max-width: 940px; margin: 0 auto 56px; }
+.ea-game-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ea-game-features h3 { font-size: 19px; margin: 0 0 12px; }
+.ea-game-features p { font-size: 16px; line-height: 1.65; color: #555; margin: 0; }
+.ea-game-links { display: flex; flex-wrap: wrap; gap: 16px 28px; padding-top: 12px; }
+.ea-policy-hero .hero-title { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; }
+.ea-policy-date { font-size: 14px; color: #666; line-height: 1.6; margin: 24px 0 0; }
+.ea-game-policy { overflow-wrap: anywhere; }
+.ea-policy-back { display: inline-block; margin-bottom: 20px; }
+.ea-policy-intro { margin-bottom: 36px; }
+.ea-game-policy .policy-text p { font-size: 16px; line-height: 1.7; }
+.ea-game-policy .policy-text p:first-child { margin-top: 0; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .header .nav { gap: 14px; }
+  .header .search-bar { display: none; }
+}
+@media (max-width: 900px) {
+  .ea-game-card { flex-direction: column; }
+  .ea-game-image { flex-basis: auto; }
+  .ea-game-image img { height: auto; max-height: 430px; object-fit: contain; background: #d3eeea; }
+  .ea-game-card .art-card-content { padding: 24px; }
+  .ea-game-detail { grid-template-columns: 1fr; gap: 28px; }
+  .ea-game-cover { max-width: 430px; margin: 0 auto; }
+  .ea-game-features { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ea-games-page { padding: 28px 0; }
+  .ea-games-page .portfolio-hero { padding: 24px 0; }
+  .ea-games-page .art-title { font-size: 32px; }
+  .ea-games-page .art-subtitle { font-size: 17px; }
+  .ea-game-overview h2 { font-size: 25px; }
+  .ea-policy-hero { padding: 56px 20px; }
+  .ea-game-policy { padding: 40px 20px; }
+  .ea-game-policy .policy-block { padding: 22px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ea-game-card { transition: none; }
+  .ea-game-card:hover { transform: none; }
+}
+/* endregion */
 
-
-
+/* region SEARCH RESULTS */
+.search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    min-width: 220px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+}
+.search-results[hidden] { display: none; }
+.search-result-item {
+    display: block;
+    padding: 12px 16px;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+.search-result-item:last-child { border-bottom: 0; }
+.search-result-item:hover, .search-result-item:focus-visible {
+    background: #f7f3ff;
+    color: #8a56ff;
+}
+.search-result-item:focus-visible { outline: 2px solid #8a56ff; outline-offset: -2px; }
+.search-empty { padding: 12px 16px; color: #666; font-size: 14px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+/* endregion */
